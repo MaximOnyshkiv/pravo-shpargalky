@@ -1,0 +1,15 @@
+services:
+  - type: web
+    runtime: static
+    name: pravo-shpargalky
+    staticPublishPath: ./
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /data/*
+        name: Cache-Control
+        value: no-cache
+      - path: /downloads/*
+        name: Cache-Control
+        value: public, max-age=86400
